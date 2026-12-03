@@ -30,17 +30,30 @@ a,button,input{-webkit-tap-highlight-color:transparent}
 .orb.one{background:#c4c7d1;right:-200px;top:100px}
 .orb.two{background:#fff;left:-200px;bottom:-100px}
 
-/* NAVBAR */
-.navbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:16px;font-weight:900;letter-spacing:2px;color:inherit;text-decoration:none}
+/* NAVBAR: floating pill, liquid glass */
+.navbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(92%,640px);height:58px;padding:0 10px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.2));
+  border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(18px) saturate(180%) brightness(1.05);-webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.05);
+  box-shadow:0 12px 32px rgba(40,40,50,.13),0 2px 6px rgba(40,40,50,.05),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 20px rgba(255,255,255,.35);
+  transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),padding .55s,gap .55s,top .55s}
+.navbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(255,255,255,.3) 100%)}
+.navbar>*{position:relative;z-index:1}
+@supports not (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.navbar{background:rgba(240,241,245,.94)}}
+.brand{font-size:15px;font-weight:900;letter-spacing:2px;color:inherit;text-decoration:none;white-space:nowrap;max-width:220px;overflow:hidden;transition:max-width .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .brand span{color:var(--soft)}
-.nav-links{display:flex;align-items:center;gap:30px}
-.nav-links a{color:#5f6270;font-size:12px;font-weight:700;text-decoration:none;transition:color .3s}
-.nav-links a:hover{color:#24252b}
-.profile{width:36px;height:36px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;background:var(--glass);color:#646775;font-size:13px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{padding:9px 14px;border-radius:999px;color:#5f6270;font-size:12px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:color .3s,background .3s,box-shadow .3s}
+.nav-links a:hover{color:#24252b;background:rgba(255,255,255,.45)}
+.nav-links a.active{color:#24252b;background:rgba(255,255,255,.75);border-color:#fff;box-shadow:0 4px 12px rgba(40,40,50,.08),inset 0 1px 1px #fff}
+.navbar.scrolled{width:min(92%,370px);height:48px;top:10px;padding:0 6px;gap:0;justify-content:center}
+.navbar.scrolled .brand{max-width:0;opacity:0;pointer-events:none}
+.navbar.scrolled .nav-links a{padding:8px 13px}
+.navbar.scrolled .profile{width:0;margin:0;border-width:0;opacity:0;overflow:hidden}
+.profile{transition:width .55s,margin .55s,opacity .3s;width:36px;height:36px;margin-left:6px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 1px #fff;color:#646775;font-size:13px;font-weight:700}
 
 /* HERO */
-.hero{min-height:570px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero{margin-top:84px;min-height:570px;display:flex;align-items:center;position:relative;overflow:hidden}
 .hero-content{position:relative;z-index:3;width:60%;padding:80px 0}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #fff;background:var(--glass);border-radius:30px;font-size:11px;color:#626674;font-weight:800;letter-spacing:1px;margin-bottom:27px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:#5f9a75}
@@ -65,7 +78,7 @@ a,button,input{-webkit-tap-highlight-color:transparent}
 .shape-circle{position:absolute;width:140px;height:140px;right:270px;top:50px;border-radius:50%;background:linear-gradient(145deg,#fff,#b8bac5);box-shadow:inset -12px -12px 25px rgba(50,50,60,.12),0 20px 45px rgba(50,50,60,.1)}
 
 /* DOWNLOADS */
-.download-section{padding:75px 0 90px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.download-section{padding:75px 0 90px;border-top:1px solid var(--line);scroll-margin-top:90px}
 .section-label{font-size:11px;color:var(--soft);font-weight:800;letter-spacing:2px}
 .section-heading{margin:12px 0 35px;font-size:clamp(27px,5vw,43px);font-weight:900;letter-spacing:-.04em}
 .section-heading span{color:#a2a5b1}
@@ -110,13 +123,64 @@ footer p{color:#7d8090;font-size:11px;margin-top:13px}
 .socials img{width:24px;height:24px;border-radius:50%;object-fit:contain;flex:none;transition:filter .3s}
 .socials a:hover img.mono{filter:invert(1)}
 
+/* LIQUID GLASS: semua yang bisa dipencet */
+.btn,.category,.download-btn,.socials a{position:relative;overflow:hidden;isolation:isolate;
+  backdrop-filter:blur(14px) saturate(180%) brightness(1.05);-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.05);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s,color .3s}
+.btn::before,.category::before,.download-btn::before,.socials a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 66%,rgba(255,255,255,.28) 100%)}
+.btn:active,.category:active,.download-btn:active,.socials a:active{transform:scale(.96)}
+
+/* light glass */
+.btn-secondary,.category,.socials a{color:#454856;
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.18));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 22px rgba(40,40,50,.09),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.3)}
+.btn-secondary:hover,.category:hover,.socials a:hover{transform:translateY(-2px);
+  background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.4));
+  box-shadow:0 12px 26px rgba(40,40,50,.13),inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 16px rgba(255,255,255,.45)}
+
+/* dark glass */
+.btn-primary,.download-btn,.category.active{color:#fff;
+  background:linear-gradient(135deg,rgba(78,80,96,.88),rgba(34,35,43,.92));
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 10px 24px rgba(30,30,40,.24),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(0,0,0,.3),inset 0 0 14px rgba(255,255,255,.08)}
+.btn-primary:hover,.download-btn:hover,.category.active:hover{transform:translateY(-2px);
+  background:linear-gradient(135deg,rgba(98,101,120,.9),rgba(44,45,55,.94));
+  box-shadow:0 14px 28px rgba(30,30,40,.3),inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(0,0,0,.3),inset 0 0 16px rgba(255,255,255,.12)}
+.btn-primary::before,.download-btn::before,.category.active::before{opacity:.55}
+.socials a:hover{color:#fff;background:linear-gradient(135deg,rgba(78,80,96,.88),rgba(34,35,43,.92));border-color:rgba(255,255,255,.3)}
+.download-btn{border-radius:12px}
+@supports not (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  .btn-secondary,.category,.socials a{background:rgba(245,246,249,.95)}
+}
+
+/* APPLE LIQUID GLASS: material tipis, rim cahaya, refraksi di pinggir */
+.navbar,.btn,.category,.download-btn,.socials a{backdrop-filter:blur(8px) saturate(180%) brightness(1.06);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.06)}
+.navbar::after,.btn::after,.category::after,.download-btn::after,.socials a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 68%,rgba(255,255,255,.75) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.navbar,.btn-secondary,.category,.socials a{color:#3d404d;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 28px rgba(30,32,45,.1),0 1px 3px rgba(30,32,45,.06),inset 0 0 22px rgba(255,255,255,.28),inset 1px 1px 1px rgba(255,255,255,.7),inset -1px -1px 1px rgba(255,255,255,.4)}
+.btn-secondary:hover,.category:hover{background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(255,255,255,.24))}
+.btn-primary,.download-btn,.category.active,.socials a:hover{color:#fff;background:linear-gradient(135deg,rgba(58,60,76,.72),rgba(28,29,38,.78));border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 12px 28px rgba(25,26,38,.28),inset 0 0 20px rgba(255,255,255,.1),inset 1px 1px 1px rgba(255,255,255,.5),inset -1px -1px 1px rgba(255,255,255,.2)}
+.btn-primary:hover,.download-btn:hover,.category.active:hover{background:linear-gradient(135deg,rgba(78,80,98,.78),rgba(38,39,50,.84))}
+.navbar{color:inherit}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .navbar,.btn-secondary,.category,.socials a{background:rgba(242,243,247,.94)}
+}
+
 @media(max-width:900px){.download-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(max-width:600px){
-  .navbar{height:70px}
-  .nav-links{gap:14px}.nav-links a{font-size:11px}
-  .profile{width:30px;height:30px;font-size:11px}
+  .navbar{height:54px;padding:0 8px 0 16px;gap:8px}
+  .brand{font-size:12px;letter-spacing:1px}
+  .nav-links{gap:0}.nav-links a{padding:8px 9px;font-size:10px}
+  .profile{display:none}
+  .navbar.scrolled{width:min(92%,290px);height:46px}
+  .navbar.scrolled .nav-links a{padding:8px 9px}
   .hero{min-height:550px;align-items:flex-start}
-  .hero-content{width:100%;padding:70px 0 50px}
+  .hero-content{width:100%;padding:40px 0 50px}
   .hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-.045em}
   .hero-description{max-width:320px}
   .artwork{width:100%;height:350px;top:auto;bottom:-100px;right:-35%;transform:scale(.7);opacity:.45}
@@ -152,7 +216,7 @@ footer p{color:#7d8090;font-size:11px;margin-top:13px}
   <div class="hero-content">
     <div class="eyebrow"><i></i>BUILT FOR MINECRAFT PLAYERS</div>
     <h1 id="hero-title">Discover More.<br><span>Download Better.</span></h1>
-    <p class="hero-description">Explore a collection of custom Minecraft texture packs, addons and skinpacks. Everything you need, all in one domain.</p>
+    <p class="hero-description">Explore a collection of custom Minecraft <span>texture packs, addons and skinpacks</span>. Everything you need, all in one domain.</p>
     <div class="hero-buttons">
       <a href="#downloads" class="btn btn-primary">Get Started →</a>
       <a href="#community" class="btn btn-secondary">Community</a>
@@ -357,6 +421,86 @@ if (window.gsap && !reduceMotion) {
   gsap.to(".shape-circle", { y: 20, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut" });
 }
 
+/* NAVBAR: mengecil jadi pill kecil pas di-scroll */
+const navbar = document.querySelector(".navbar");
+const onScrollNav = () => navbar.classList.toggle("scrolled", scrollY > 40);
+addEventListener("scroll", onScrollNav, { passive: true });
+onScrollNav();
+
+/* LIQUID GLASS: refraksi lensa ala Apple (Chrome/Edge/Android). Browser lain tetep dapet blur + rim */
+if (/Chrome\//.test(navigator.userAgent)) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true");
+  svg.style.cssText = "position:fixed;pointer-events:none";
+  const defs = document.createElementNS(NS, "defs");
+  svg.appendChild(defs); document.body.appendChild(svg);
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  function lensMap(w, h, r, bezel) {
+    canvas.width = w; canvas.height = h;
+    const img = ctx.createImageData(w, h), d = img.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5 - w / 2, py = y + .5 - h / 2;
+      const qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), out = Math.hypot(ox, oy);
+      const depth = -(out + Math.min(Math.max(qx, qy), 0) - r);
+      let dx = 0, dy = 0;
+      if (depth < bezel) {
+        const t = Math.pow(1 - Math.max(depth, 0) / bezel, 2);
+        let nx, ny;
+        if (out > 0) { nx = Math.sign(px) * ox / out; ny = Math.sign(py) * oy / out; }
+        else if (qx > qy) { nx = Math.sign(px); ny = 0; }
+        else { nx = 0; ny = Math.sign(py); }
+        dx = -nx * t; dy = -ny * t;
+      }
+      const i = (y * w + x) * 4;
+      d[i] = 128 + dx * 127; d[i + 1] = 128 + dy * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas.toDataURL();
+  }
+
+  const filters = new Map();
+  let uid = 0;
+
+  function buildLens(el) {
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+    if (!w || !h) return;
+    const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+    const bezel = Math.min(h * .5, 16);
+    let f = filters.get(el);
+    if (!f) {
+      const id = "lg" + uid++;
+      f = document.createElementNS(NS, "filter");
+      f.id = id;
+      f.setAttribute("filterUnits", "userSpaceOnUse");
+      f.setAttribute("color-interpolation-filters", "sRGB");
+      f.innerHTML = '<feImage result="m" x="0" y="0"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/>';
+      defs.appendChild(f);
+      filters.set(el, f);
+      const v = `url(#${id}) blur(3px) saturate(180%) brightness(1.06)`;
+      el.style.backdropFilter = v;
+      el.style.webkitBackdropFilter = v;
+    }
+    ["x", "y"].forEach(k => f.setAttribute(k, 0));
+    f.setAttribute("width", w); f.setAttribute("height", h);
+    const im = f.firstElementChild;
+    im.setAttribute("width", w); im.setAttribute("height", h);
+    im.setAttribute("href", lensMap(w, h, radius, bezel));
+    f.lastElementChild.setAttribute("scale", bezel * 1.7);
+  }
+
+  const timers = new WeakMap();
+  const ro = new ResizeObserver(entries => entries.forEach(e => {
+    clearTimeout(timers.get(e.target));
+    timers.set(e.target, setTimeout(() => buildLens(e.target), e.target === navbar ? 280 : 60));
+  }));
+  document.querySelectorAll(".navbar,.btn,.category,.download-btn,.socials a").forEach(el => ro.observe(el));
+}
+
 /* SMOOTH SCROLL: Lenis kalau ada, native kalau gagal / reduced motion */
 let lenis = null;
 
@@ -376,11 +520,25 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     const target = document.querySelector(link.getAttribute("href"));
     if (!target) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: -20, duration: 1.2 });
+    if (lenis) lenis.scrollTo(target, { offset: -90, duration: 1.2 });
     else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     history.replaceState(null, "", link.getAttribute("href"));
   });
 });
+
+/* NAVBAR: tandai link yang lagi aktif */
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const navTargets = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+
+function setActiveNav() {
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 6;
+  let current = 0;
+  navTargets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= 140) current = i; });
+  if (atBottom) current = navTargets.length - 1;
+  navLinks.forEach((a, i) => a.classList.toggle("active", i === current));
+}
+addEventListener("scroll", setActiveNav, { passive: true });
+setActiveNav();
 </script>
 </body>
 </html>
