@@ -6,18 +6,19 @@
 <meta name="theme-color" content="#e6e7eb">
 <meta name="description" content="Custom Minecraft texture packs, addons and skinpacks. Everything in one domain.">
 <title>HANZY DOMAINS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 
 <style>
-@font-face{font-family:"SF Pro Display";src:url("./SFProDisplay-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"SF Pro Display";src:url("./SFProDisplay-Bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
 
 :root{
   --bg:#e6e7eb;--text:#292a30;--muted:#6b6e7a;--soft:#9296a5;
   --dark:#30313a;--glass:rgba(255,255,255,.42);--line:rgba(255,255,255,.8);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 button,input{font:inherit}
 a,button,input{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--dark);outline-offset:3px;border-radius:8px}
@@ -180,7 +181,7 @@ footer p{color:#7d8090;font-size:11px;margin-top:13px}
 
   <div class="list-heading">
     <h3>Available Downloads</h3>
-    <span id="count" aria-live="polite">03 ITEMS</span>
+    <span id="count" aria-live="polite">04 ITEMS</span>
   </div>
 
   <div class="download-list" id="list">
@@ -213,7 +214,10 @@ const items = [
     url:"https://www.mediafire.com/file/rbi3g4hflriefkz/APEXpremCBT.mcpack/file" },
   { name:"Java Combat Animation", desc:"Java-inspired combat animation pack.", category:"texture", tag:"TEXTURE", label:"MCPE PACK",
     icon:"./assets/java-combat.png",
-    url:"https://www.mediafire.com/file/3io4224e2qqfc6y/%25C2%25A7%7CRefi_java_combat_animation/file" }
+    url:"https://www.mediafire.com/file/3io4224e2qqfc6y/%25C2%25A7%7CRefi_java_combat_animation/file" },
+  { name:"Farmer Pack", desc:"Custom farmer pack by Hanzy.", category:"texture", tag:"TEXTURE", label:"MCPE PACK",
+    icon:"./assets/farmer-pack.png",
+    url:"https://www.mediafire.com/file/h49kpvgo3ixqctx/Farmer_Pack_By_Hanzy/file" }
 ];
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
